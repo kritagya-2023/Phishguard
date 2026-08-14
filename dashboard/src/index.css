@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Consumed by inline styles in SeverityBarcode and SignalDetail, which
+       need a runtime lookup keyed by severity name — Tailwind classes cannot
+       be built dynamically without being purged. Kept in sync with the
+       `sev` palette in tailwind.config.js. */
+    --sev-critical: #8b1116;
+    --sev-high: #b3202a;
+    --sev-medium: #9a6208;
+    --sev-low: #55636f;
+    --sev-info: #a8b2bc;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper text-ink font-sans;
+  }
+  /* Keyboard focus must stay visible — this is a tool people drive from the
+     keyboard while reading, not a marketing page. */
+  :focus-visible {
+    outline: 2px solid theme("colors.instrument");
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-label uppercase tracking-[0.14em] text-[11px] text-steel;
+  }
+  .panel {
+    @apply bg-panel shadow-panel rounded-[3px];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

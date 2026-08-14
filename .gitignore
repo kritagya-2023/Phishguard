@@ -1,0 +1,19 @@
+# Model artifacts are environment-specific pickles, NOT portable source.
+# A .joblib built with one scikit-learn version fails to load on another with
+# a bare ModuleNotFoundError naming a private module. Always train locally:
+#     python scripts/train.py --csv data/synthetic.csv
+#     python scripts/verify_model.py
+models/
+*.joblib
+*.pkl
+
+# Regenerable from scripts/make_synthetic.py (deterministic given --seed).
+data/*.csv
+extension/node_modules/
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store

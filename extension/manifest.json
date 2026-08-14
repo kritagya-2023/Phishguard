@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "PhishGuard",
+  "version": "0.5.0",
+  "description": "Real-time phishing detection using machine learning and live threat intelligence.",
+
+  "permissions": [
+    "webNavigation",
+    "storage",
+    "tabs",
+    "declarativeNetRequest",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "PhishGuard"
+  },
+
+  "options_page": "options/options.html",
+
+  "web_accessible_resources": [
+    {
+      "resources": ["warning/warning.html"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "minimum_chrome_version": "116"
+}

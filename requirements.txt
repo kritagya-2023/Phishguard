@@ -1,0 +1,17 @@
+# Phase 1-2 (core)
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+joblib>=1.3
+
+# Optional but recommended
+tldextract>=5.1      # full Public Suffix List (extractor falls back without it)
+xgboost>=2.0         # drop-in for build_estimator() in phishguard/model.py
+
+
+# Phase 3 (backend & CTI) — uncomment to run the API
+# fastapi>=0.110
+# uvicorn[standard]>=0.29
+# httpx>=0.27
+# python-whois>=0.9
+# dnspython>=2.6

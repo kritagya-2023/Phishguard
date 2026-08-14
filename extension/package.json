@@ -1,0 +1,11 @@
+{
+  "name": "phishguard-extension",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Marks these files as ES modules for Node's test runner. Chrome learns the same thing from manifest.json's background.type field, so this file is tooling-only and is not loaded by the extension.",
+  "scripts": {
+    "test": "node --test \"tests/*.js\"",
+    "check": "node ../scripts/check_extension.mjs"
+  }
+}

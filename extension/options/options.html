@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PhishGuard Settings</title>
+  <style>
+    body { max-width: 620px; margin: 40px auto; padding: 0 20px; color: #1f2430;
+      font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .sub { color: #6b7280; margin-top: 0; }
+    fieldset { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px;
+      margin-bottom: 16px; }
+    legend { font-weight: 600; padding: 0 6px; }
+    label { display: block; margin-bottom: 10px; }
+    input[type=text], textarea { width: 100%; padding: 7px 9px;
+      border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; }
+    textarea { min-height: 90px; font-family: ui-monospace, Menlo, monospace; }
+    .hint { color: #6b7280; font-size: 12px; margin-top: 3px; }
+    button { background: #111827; color: #fff; border: 0; border-radius: 6px;
+      padding: 9px 18px; font-size: 14px; cursor: pointer; }
+    #saved { color: #16a34a; margin-left: 12px; }
+  </style>
+</head>
+<body>
+  <h1>PhishGuard Settings</h1>
+  <p class="sub">Local configuration for the detection backend and protection level.</p>
+
+  <fieldset>
+    <legend>Backend</legend>
+    <label>Server URL
+      <input type="text" id="backendUrl" placeholder="http://localhost:8000">
+      <div class="hint">Must also appear in the manifest's host_permissions.</div>
+    </label>
+    <label>Request timeout (ms)
+      <input type="text" id="timeoutMs">
+      <div class="hint">If the backend does not answer in time, the page is allowed through.</div>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Protection</legend>
+    <label><input type="checkbox" id="blockOnMalicious"> Block pages judged malicious</label>
+    <label><input type="checkbox" id="warnOnSuspicious"> Warn on suspicious pages</label>
+    <label><input type="checkbox" id="paused"> Pause protection</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Allowlist</legend>
+    <label>Domains never sent to the backend
+      <textarea id="allowlist" placeholder="mybank.com&#10;intranet.company.com"></textarea>
+      <div class="hint">One per line; subdomains included automatically.
+        Private and local addresses are always excluded regardless of this list.</div>
+    </label>
+  </fieldset>
+
+  <button id="save">Save</button><span id="saved"></span>
+  <script src="options.js" type="module"></script>
+</body>
+</html>
